@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tsuyo - For My's Album | Low Experience</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        overflow: hidden;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .container {
+        height: 100vh;
+        transition: transform 0.8s ease-in-out;
+        width: 100%;
+    }
+
+    section {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        font-weight: bold;
+        color: #fff;
+    }
+
+
+    /* Nút điều hướng */
+    .nav {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        z-index: 999;
+    }
+
+    .nav button {
+        width: 40px;
+        height: 40px;
+        border: none;
+        border-radius: 50%;
+        font-size: 18px;
+        cursor: pointer;
+        background: rgba(0,0,0,0.6);
+        color: #fff;
+        transition: background 0.3s;
+    }
+
+    .nav button:hover {
+        background: rgba(0,0,0,0.85);
+    }
+
+    @font-face {
+    font-family: "MyFont";
+    src: url("src/myfont.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+</style>
+
+<style>
+:root{
+    --bg:#121212;
+    --card:#181818;
+    --green:#b91d3f;
+    --text:#fff;
+    --muted:#b3b3b3;
+}
+
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+
+body{
+    margin:0;
+    color:var(--text);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+#list {
+    overflow-y:auto;
+  overflow-x: hidden;
+}
+
+#list::-webkit-scrollbar {
+  width: 6px;
+}
+
+#list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#list::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+}
+
+/* Firefox */
+#list {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0,0,0,.25) transparent;
+}
+/* MAIN LAYOUT */
+.app{
+    width:900px;
+    max-width:95%;
+    display:grid;
+    grid-template-columns: 360px 1fr;
+    gap:20px;
+    z-index: 0;
+}
+
+/* PLAYER */
+.player{
+    background:var(--card);
+    border-radius:18px;
+    padding:24px;
+    box-shadow:0 20px 40px rgba(0,0,0,.5);
+}
+
+/* COVER */
+.cover-wrap{
+    width:100%;
+    aspect-ratio:1/1;
+    border-radius:14px;
+    overflow:hidden;
+    margin: 0 auto
+}
+
+.cover{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    animation:spin 10s linear infinite;
+    animation-play-state:paused;
+}
+
+.playing .cover{
+    animation-play-state:running;
+}
+
+
+
+/* INFO */
+.info{text-align:center;margin-top:16px}
+.title{font-size:20px;font-weight:bold}
+.artist{font-size:14px;color:var(--muted);margin-top:4px}
+
+/* SONG DETAIL */
+.info-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+}
+
+.info-btn{
+    background:none;
+    border:none;
+    color:#1db954;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.song-detail{
+    position:fixed;
+    right:0;
+    top:0;
+    width:320px;
+    height:100%;
+    background:#181818;
+    color:white;
+    padding:20px;
+    transform:translateX(100%);
+    transition:.3s ease;
+    z-index:99;
+}
+
+.song-detail.show{
+    transform:translateX(0);
+}
+
+.section-2 {
+    padding: 50px;
+}
+
+/* PROGRESS */
+.progress-box{margin-top:20px}
+.progress{
+    height:6px;
+    background:#333;
+    border-radius:3px;
+    cursor:pointer;
+}
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:var(--green);
+    border-radius:3px;
+}
+.time{
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    color:var(--muted);
+    margin-top:6px;
+}
+
+/* CONTROLS */
+.controls{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:24px;
+    margin-top:20px;
+}
+.btn{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    border:none;
+    background:#2a2a2a;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+.btn.play{
+    background:var(--green);
+    color:black;
+    transform:scale(1.2);
+}
+
+/* VOLUME */
+.volume{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:20px;
+}
+.volume input{width:100%}
+
+/* PLAYLIST */
+.playlist{
+    background:var(--card);
+    border-radius:18px;
+    padding:20px;
+}
+.playlist h3{
+    margin:0 0 12px 0;
+    font-size:18px;
+}
+.track{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:10px;
+    border-radius:10px;
+    cursor:pointer;
+}
+.track:hover {
+    scale: 1.02;
+}
+.track:hover{background:#222}
+.track.active{
+    background:#222;
+    color:var(--green);
+
+}
+.track.active img {
+        animation: spinTrack 6s linear infinite;
+
+}
+.track img{
+    width:48px;
+    height:48px;
+    object-fit:cover;
+    border-radius:50%;
+}
+.track-info{
+    flex:1;
+}
+.track-title{
+    font-size:14px;
+    font-weight:bold;
+}
+.track-artist{
+    font-size:12px;
+    color:var(--muted);
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .app{
+        width: 100%;
+        grid-template-columns: 240px 1fr
+    }
+   
+    .section-2 {
+        font-size:20px;
+        padding: 50px;
+        line-height: 1.25;
+    }
+}
+
+@media(max-width:580px){
+    .app{
+        grid-template-columns: 1fr;
+    }
+    .playlist{
+        margin-top:20px;
+    }
+    .cover-wrap {
+        width: 150px;
+    }
+    .volume {
+        height:30px}
+        .controls {
+            height: 30px;
+        }
+
+        #list {
+                max-height: 300px;
+
+        }
+}
+@keyframes spinTrack {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+</style>
+<style>
+    .bgcover {
+        
+        position: absolute;
+        z-index: -2;
+        width:100%;
+        height:100%;
+    }
+
+    .black-cover {
+        position: absolute;
+        z-index: -1;
+        width:100%;
+        height:100%;
+        background: rgba(0, 0, 0, 0.6);
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="container" id="container">
+    <section class="section-1">
+
+            <div class="black-cover"> </div>
+    <div class="bgcover"></div>
+
+<div class="app">
+    <!-- PLAYER -->
+    <div class="player" id="player">
+        <div class="cover-wrap">
+            <img id="cover" class="cover">
+        </div>
+
+        <div class="info">
+            <div id="title" class="title"></div>
+            <div id="artist" class="artist"></div>
+        </div>
+
+
+        <div class="progress-box">
+            <div class="progress" id="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="time">
+                <span id="current">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn" id="prev">⏮</button>
+            <button class="btn play" id="play">▶</button>
+            <button class="btn" id="next">⏭</button>
+        </div>
+
+        <div class="volume">
+            🔊 <input type="range" min="0" max="1" step="0.01" value="0.8" id="volume">
+        </div>
+    </div>
+
+    <!-- PLAYLIST -->
+    <div class="playlist">
+        <h3>Danh sách phát</h3>
+        <div id="list"></div>
+    </div>
+
+</div>
+
+<audio id="audio"></audio>
+    </section>
+    <section style="color: #b91d3f; background-color: var(--bg); font-family: MyFont, sans-serif;text-align: center;"  class="section-2">i have been preparing this thing for a few days just for you. i really hope you like it! on your special day, i wish you a new year filled with endless opportunities and radiant beauty. may you achieve everything your heart desires. happy birthday, and i love you so much
+
+</section>
+    <section style="color: white; background-color: var(--green);" class="section-3">THE END</section>
+</div>
+
+<div class="nav">
+    <button id="up">↑</button>
+    <button id="down">↓</button>
+</div>
+
+<script>
+    const container = document.getElementById("container");
+    const sections = document.querySelectorAll("section");
+    const totalSections = sections.length;
+
+    let currentIndex = 0;
+    let isScrolling = false;
+
+    function goToSection(index) {
+        if (index < 0 || index >= totalSections) return;
+
+        currentIndex = index;
+        container.style.transform = `translateY(-${currentIndex * 100}vh)`;
+
+        isScrolling = true;
+        setTimeout(() => isScrolling = false, 900);
+    }
+
+    // Scroll chuột
+window.addEventListener("wheel", (e) => {
+    if (isScrolling) return;
+
+    // 🛑 Chuột đang nằm trong .playlist
+    if (e.target.closest(".playlist")) return;
+
+    if (e.deltaY > 0) {
+        goToSection(currentIndex + 1);
+    } else {
+        goToSection(currentIndex - 1);
+    }
+}, { passive: true });
+
+
+    // Nút bấm
+    document.getElementById("up").onclick = () => {
+        goToSection(currentIndex - 1);
+    };
+
+    document.getElementById("down").onclick = () => {
+        goToSection(currentIndex + 1);
+    };
+</script>
+
+
+<script>
+/* PLAYLIST JSON */
+
+
+const songs = [
+    {
+        title: "[OpenVerse] - Hôn Vào Đây Đi",
+        artist: "Tsuyo ft VSTRA",
+        src: "src/astra.mp3",
+        cover: "src/astra.png"
+    },
+    {
+        title: "[Cover] Trước khi em tồn tại",
+        artist: "Tsuyo",
+        src: "src/Thang.m4a",
+        cover: "src/Thang.png"
+    },
+    {
+        title: "Rơi",
+        artist: "Tsuyo",
+        src: "src/roi.mp3",
+        cover: "src/roi.png"
+    },
+
+    {
+        title: "Không sao đâu",
+        artist: "Tsuyo",
+        src: "src/khongsaodau.mp3",
+        cover: "src/khongsaodau.png"
+    },
+   {
+        title: "[Demo] Gối Ôm",
+        artist: "Tsuyo",
+        src: "src/goiom.mp3",
+        cover: "src/goiom.png"
+
+      
+   }
+];
+
+let index = 0;
+let playing = false;
+
+/* ELEMENTS */
+const audio = document.getElementById("audio");
+const cover = document.getElementById("cover");
+const title = document.getElementById("title");
+const artist = document.getElementById("artist");
+const playBtn = document.getElementById("play");
+const progress = document.getElementById("progress");
+const bar = document.getElementById("progressBar");
+const current = document.getElementById("current");
+const duration = document.getElementById("duration");
+const list = document.getElementById("list");
+const player = document.getElementById("player");
+const bgcover = document.querySelector(".bgcover");
+
+
+/* LOAD SONG */
+function loadSong(i){
+    const s = songs[i];
+    audio.src = s.src;
+    cover.src = s.cover;
+    title.textContent = s.title;
+    artist.textContent = s.artist;
+    document.querySelectorAll(".track").forEach(t=>t.classList.remove("active"));
+    document.querySelector(`[data-index="${i}"]`).classList.add("active");
+    bgcover.style.background=`url(${s.cover}) no-repeat center center/cover`;
+}
+
+/* PLAY TOGGLE */
+function togglePlay(){
+    if(playing){
+        audio.pause();
+        playBtn.textContent="▶";
+        player.classList.remove("playing");
+    }else{
+        audio.play();
+        playBtn.textContent="⏸";
+        player.classList.add("playing");
+    }
+    playing = !playing;
+}
+
+/* NEXT / PREV */
+function next(){
+    index = (index+1)%songs.length;
+    loadSong(index);
+    audio.play();
+    playing=true;
+    playBtn.textContent="⏸";
+    player.classList.add("playing");
+}
+function prev(){
+    index = (index-1+songs.length)%songs.length;
+    loadSong(index);
+    audio.play();
+    playing=true;
+    playBtn.textContent="⏸";
+    player.classList.add("playing");
+}
+
+/* PROGRESS */
+audio.addEventListener("timeupdate",()=>{
+    bar.style.width = (audio.currentTime/audio.duration)*100+"%";
+    current.textContent = fmt(audio.currentTime);
+    duration.textContent = fmt(audio.duration);
+});
+progress.onclick = e=>{
+    audio.currentTime = (e.offsetX/progress.clientWidth)*audio.duration;
+};
+
+/* HELPERS */
+function fmt(s){
+    if(isNaN(s)) return "0:00";
+    return Math.floor(s/60)+":"+Math.floor(s%60).toString().padStart(2,"0");
+}
+
+/* PLAYLIST RENDER */
+songs.forEach((s,i)=>{
+    const div=document.createElement("div");
+    div.className="track";
+    div.dataset.index=i;
+    div.innerHTML=`
+        <img src="${s.cover}">
+        <div class="track-info">
+            <div class="track-title">${s.title}</div>
+            <div class="track-artist">${s.artist}</div>
+        </div>
+    `;
+    div.onclick=()=>{
+        index=i;
+        loadSong(i);
+        audio.play();
+        playing=true;
+        playBtn.textContent="⏸";
+        player.classList.add("playing");
+    };
+    list.appendChild(div);
+});
+
+/* EVENTS */
+playBtn.onclick=togglePlay;
+document.getElementById("next").onclick=next;
+document.getElementById("prev").onclick=prev;
+document.getElementById("volume").oninput=e=>audio.volume=e.target.value;
+audio.onended=next;
+
+/* INIT */
+loadSong(index);
+audio.volume=0.8;
+
+</script>
+</body>
+</html>
+
+
